@@ -1,0 +1,16 @@
+# Build artifacts and tarballs
+*.tar.gz
+*.tar.gz.asc
+*.tar.xz
+*.pkg.tar.zst
+*.log
+*.bak*
+
+# Build directories
+src/
+pkg/
+upstream/
+nvidia-dl/
+
+# Temp / error files
+tpm_v7.3.*.c

@@ -1,0 +1,11 @@
+# Install with: sudo install -m644 ~/Projects/kernel-hibfix/hooks/hibfix-check.hook /etc/pacman.d/hooks/
+[Trigger]
+Operation = Upgrade
+Type = Package
+Target = linux-cachyos
+Target = nvidia-utils
+
+[Action]
+Description = Checking whether the hibfix kernel is still in step...
+When = PostTransaction
+Exec = /usr/bin/sh -c '/home/found/Projects/kernel-hibfix/check-hibfix.sh || true'

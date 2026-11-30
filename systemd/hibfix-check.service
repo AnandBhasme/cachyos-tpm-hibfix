@@ -1,0 +1,6 @@
+[Unit]
+Description=Check whether the hibfix kernel needs a rebuild
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c '%h/Projects/kernel-hibfix/check-hibfix.sh >/dev/null 2>&1 || notify-send -a hibfix "hibfix kernel needs a rebuild" "Run ~/Projects/kernel-hibfix/rebuild-hibfix.sh"'

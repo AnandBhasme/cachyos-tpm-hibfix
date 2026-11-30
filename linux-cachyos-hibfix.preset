@@ -1,0 +1,4 @@
+# mkinitcpio preset for the hibfix kernel (test entry)
+ALL_kver="/boot/vmlinuz-linux-cachyos-hibfix"
+PRESETS=('default')
+default_image="/boot/initramfs-linux-cachyos-hibfix.img"

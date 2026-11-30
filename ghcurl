@@ -1,0 +1,12 @@
+#!/bin/bash
+# Download wrapper for makepkg. One of GitHub's CDN addresses (185.199.109.133) fails the TLS
+# handshake on this network; after a failed try, retry with each of the other addresses.
+# TLS certificates are still checked against the real hostnames.
+curl "$@" && exit 0
+for ip in 185.199.108.133 185.199.110.133 185.199.111.133; do
+  curl "$@" \
+    --resolve "release-assets.githubusercontent.com:443:$ip" \
+    --resolve "objects.githubusercontent.com:443:$ip" \
+    --resolve "raw.githubusercontent.com:443:$ip" && exit 0
+done
+exit 1
